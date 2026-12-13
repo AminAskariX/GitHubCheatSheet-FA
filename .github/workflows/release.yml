@@ -1,0 +1,61 @@
+name: Build and publish guide
+on:
+  push:
+    branches: [main]
+    paths: ['release/version.txt']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: guide-release
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: github.repository == 'AminAskariX/GitHubCheatSheet-FA' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - name: Validate source and browser behavior
+        run: |
+          python3 tests/validate.py
+          python3 tests/browser.py
+      - name: Install Persian fonts and PDF tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y fonts-noto-core poppler-utils
+      - name: Export printable guide
+        run: |
+          mkdir -p dist
+          google-chrome --headless --no-sandbox --disable-dev-shm-usage \
+            --no-pdf-header-footer --print-to-pdf="$PWD/dist/GitHub-CheatSheet-FA.pdf" \
+            "file://$PWD/index.html"
+          test -s dist/GitHub-CheatSheet-FA.pdf
+          pdfinfo dist/GitHub-CheatSheet-FA.pdf
+          pages=$(pdfinfo dist/GitHub-CheatSheet-FA.pdf | awk '/^Pages:/ {print $2}')
+          test "$pages" -ge 24
+          test "$pages" -le 48
+          pdftotext dist/GitHub-CheatSheet-FA.pdf dist/check.txt
+          grep -Fiq 'AminAskariX.ir' dist/check.txt
+          cp index.html dist/GitHub-CheatSheet-FA.html
+          (cd dist && sha256sum GitHub-CheatSheet-FA.html GitHub-CheatSheet-FA.pdf > SHA256SUMS.txt)
+      - name: Publish versioned assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag=$(tr -d '\r\n' < release/version.txt)
+          if ! [[ "$tag" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "Invalid release version"; exit 1
+          fi
+          if gh release view "$tag" >/dev/null 2>&1; then
+            echo "Release already exists; not overwriting its assets."
+            exit 0
+          fi
+          gh release create "$tag" \
+            dist/GitHub-CheatSheet-FA.pdf \
+            dist/GitHub-CheatSheet-FA.html \
+            dist/SHA256SUMS.txt \
+            --target "$GITHUB_SHA" \
+            --title "Persian Git & GitHub Field Guide $tag" \
+            --notes "24 Persian chapters, offline HTML, printable PDF, searchable terminology, bookmarks and study progress. Copyright: Amin Askari — AminAskariX.ir."
