@@ -7,7 +7,7 @@
 راهنمای جامع فارسی گیت و گیت‌هاب؛ از اولین کامیت تا مشارکت حرفه‌ای در پروژه‌های متن‌باز.
 
 ![Language](https://img.shields.io/badge/Language-فارسی-087c72)
-![Edition](https://img.shields.io/badge/Edition-1.0.0-087c72)
+![Edition](https://img.shields.io/badge/Edition-1.1.0-087c72)
 ![Chapters](https://img.shields.io/badge/Chapters-24-334155)
 ![Platform](https://img.shields.io/badge/Platform-Offline%20%2F%20Web-334155)
 
@@ -24,6 +24,8 @@
 ## امکانات
 
 - نسخه تعاملی HTML با جست‌وجوی فارسی و انگلیسی، تم روشن و تیره، کپی دستورات و فهرست فصل‌ها.
+- ذخیره فصل‌های منتخب، ثبت پیشرفت مطالعه و تم در مرورگر؛ میانبر Ctrl+K برای جست‌وجو.
+- جست‌وجوی چندواژه‌ای و نرمال‌سازی نویسه‌ها و اعداد فارسی و عربی.
 - چیدمان چاپی افقی A4، مناسب چاپ و مطالعه.
 - دستورات Git همراه با توضیح، مثال، روال کاری و هشدار برای عملیات حساس.
 - آموزش همکاری متن‌باز، فارسی‌سازی، بررسی کد، آزمون‌ها، امنیت و انتشار نسخه.
@@ -40,11 +42,17 @@
 
 ## استفاده
 
-نسخه مخزن را دانلود یا کلون کنید و فایل `index.html` را در مرورگر باز کنید. به سرور، نصب وابستگی یا ساخت پروژه نیازی نیست. برای نسخه چاپی، از قابلیت Print / Save as PDF مرورگر استفاده کنید. فایل PDF مستقل هنوز به مخزن منتقل نشده است. برای میزبانی آنلاین، از Settings → Pages، شاخه `main` و پوشه `/ (root)` را انتخاب کنید.
+نسخه مخزن را دانلود یا کلون کنید و فایل `index.html` را در مرورگر باز کنید. به سرور، نصب وابستگی یا ساخت پروژه نیازی نیست. برای نسخه چاپی، از قابلیت Print / Save as PDF مرورگر استفاده کنید. فایل PDF مستقل از طریق گردش کار انتشار تولید می‌شود و پس از موفقیت در بخش [Releases](https://github.com/AminAskariX/GitHubCheatSheet-FA/releases) در دسترس خواهد بود. برای میزبانی آنلاین، از Settings → Pages، شاخه `main` و پوشه `/ (root)` را انتخاب کنید.
 
 ## مشارکت و اصلاح محتوا
 
 برای گزارش خطا، Issue ثبت کنید و عنوان فصل، عبارت و منبع اصلاح را بنویسید. پیش از تغییر نمونه دستورات، آن‌ها را در مخزن آزمایشی بررسی کنید. دستورالعمل تکمیلی در [CONTRIBUTING.md](CONTRIBUTING.md) آمده است. ارسال تغییرات تابع حقوق اثر و اجازه مالک پروژه است.
+
+## آزمون و انتشار
+
+`python3 tests/validate.py` — بررسی ساختاری و نحوی (نیازمند Node.js).
+
+`python3 tests/browser.py` — آزمون تعامل‌ها در Chrome.
 
 ## منابع
 
@@ -54,7 +62,7 @@
 
 ## English
 
-A Persian-first, offline-ready reference for Git and GitHub, covering 24 chapters from basic commands to open-source collaboration, pull requests, CI/CD, security, release management and localization. Includes a searchable standalone HTML guide and a print-ready layout. Open `index.html` locally or host the repository using GitHub Pages.
+A Persian-first, offline-ready reference for Git and GitHub, covering 24 chapters from basic commands to open-source collaboration, pull requests, CI/CD, security, release management and localization. Includes a searchable standalone HTML guide, local bookmarks, study progress, persistent theme, and a print-ready layout. Open `index.html` locally or host the repository using GitHub Pages.
 
 ## Copyright
 
