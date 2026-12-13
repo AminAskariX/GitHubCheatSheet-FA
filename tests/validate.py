@@ -42,7 +42,7 @@ assert guide.html_attrs.get("dir") == "rtl"
 assert guide.sections == 24, guide.sections
 assert len(guide.ids) == len(set(guide.ids)), "Duplicate IDs"
 assert set(filter(None, guide.fragments)) <= set(guide.ids), "Broken anchors"
-assert {"q", "clear", "theme", "print"} <= set(guide.ids)
+assert {"q", "clear", "theme", "print", "favorites", "progress", "progress-label", "empty-state"} <= set(guide.ids)
 assert "AminAskariX.ir" in html and "github.com/AminAskariX" in html
 assert "PERSIAN ROOTS. DIGITAL FUTURE." in html
 assert guide.scripts, "Missing interactive script"
@@ -52,4 +52,4 @@ with tempfile.TemporaryDirectory() as temp:
     js = Path(temp) / "guide.js"
     js.write_text("\n".join(guide.scripts), encoding="utf-8")
     subprocess.run(["node", "--check", str(js)], check=True)
-print("OK: 24 chapters, RTL, anchors, attribution, project files and JavaScript syntax.")
+print("OK: 24 chapters, RTL, anchors, attribution, study controls, project files and JavaScript syntax.")
